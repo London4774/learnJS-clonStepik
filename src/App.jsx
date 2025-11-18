@@ -1,5 +1,5 @@
-import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { useEffect } from 'react';
 
 import Navbar from './components/Navbar'
 
@@ -13,6 +13,21 @@ import AdminPanel from './pages/AdminPanel';
 // import Register from './pages/Register';
 
 function App() {
+  useEffect(() => {
+  // Проверим, работает ли бэкенд
+  fetch('http://localhost:5000/')
+    .then(r => r.text())
+    .then(html => console.log('Backend ответил:', html));
+
+  // Проверим, можем ли писать в MongoDB
+  fetch('http://localhost:5000/api/test', {
+    method: 'POST',
+  })
+    .then(r => r.json())
+    .then(data => console.log('Успех с MongoDB!', data))
+    .catch(err => console.log('Ошибка:', err));
+}, []);
+
   return (
     <Router>
       <div className="min-h-screen bg-gray-50">
